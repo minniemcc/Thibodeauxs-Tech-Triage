@@ -1,0 +1,91 @@
+#support ticket system
+from node import Node
+from queue import Queue
+from stack import Stack
+
+print("Welcome to Thibodeaux's Tech Triage")
+print("-----------------------------------")
+print("Type the number for the action you wish to perform and then hit Enter.")
+print("1. Open a new ticket")
+print("2. List All Open Tickets")
+print("3. Close ticket")
+print("4. Review All Closed Tickets")
+print("5. Review Previously Closed Tickets")
+print("6. Quit")
+print("What do you want to do?")
+
+#prompt the user to choose from the menu
+def tech_triage():
+  while True:  
+    option_choice = int(input("Select a number 1-6: "))
+        if 1 <= option_choice <= 6:
+          print("You chose (option_choice)") 
+        else:
+          print("Invalid choice. Please select a number from 1-6.")
+    
+#create a support ticket queue
+class Queue():
+  def __init__(self):
+    self.front = None
+    self.rear = None
+# open new ticket
+  def enqueue(self, data):
+    temp = Node(data)
+    if self.rear == None:
+      self.front = self.rear = temp
+    else:
+      self.rear.next = temp
+      self.rear = temp
+# list all open tickets
+  def __str__(self):
+    string = "First ticket - "
+    traverser = self.front
+    while traverser != None:
+      string += str(traverser.data) + " "
+      traverser = traverser.next
+    string += "- Last ticket"
+    return string
+# close a ticket
+  def dequeue(self):
+    if self.front == None:
+      print("Your list is empty.")
+    else:
+      temp = self.front
+      self.front = temp.next
+      return temp.data
+
+# create a stack of closed tickets
+class Stack():
+  def __init__(self):
+    self.top = None
+# add a closed ticket to the list
+  def push(self), data):
+    temp = Node(data)
+    temp.next = self.top
+    self.top = temp
+# review ALL closed tickets
+  def __str__(self):
+    string = "Closed tickets - "
+    traverser = self.top
+    while traverser != None:
+      string += str(traverser.data) + " "
+      traverser = traverser.next
+    string += "- End"
+    return string
+# review previously closed ticket
+  def pop(self):
+    if self.top == None:
+      print("No closed tickets.")
+    else:
+      temp = self.top
+      self.top = self.top.next
+      return temp.data
+
+my_ticket_queue = Queue()
+1. = my_ticket_queue.enqueue()
+2. = print(my_ticket_queue)
+3. = my_ticket_queue.dequeue()
+4. = print(my_closed_tix)
+5. = my_closed_tix.peek
+6. = quit
+
